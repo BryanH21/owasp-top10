@@ -1,0 +1,14 @@
+<!-- OWASP A08:2021 - Software and Data Integrity Failures — SECURE VERSION -->
+<!-- Fix: Add a Subresource Integrity (SRI) hash and crossorigin attribute. -->
+<!-- The browser computes the SHA-384 hash of the downloaded file and rejects it -->
+<!-- if it doesn't match — a compromised CDN cannot serve malicious code. -->
+
+<!-- How to generate the SRI hash:
+     openssl dgst -sha384 -binary lib.js | openssl base64 -A
+     Or use: https://www.srihash.org/ -->
+
+<script
+  src="https://cdn.example.com/lib.js"
+  integrity="sha384-oqVuAfXRKap7fdgcCY5uykM6+R9GqQ8K/uxy9rx7HNQlGYl1kPzQho1wx4JwY8wC"
+  crossorigin="anonymous">
+</script>
